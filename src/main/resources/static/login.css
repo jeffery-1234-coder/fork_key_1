@@ -1,0 +1,108 @@
+:root {
+  color: #172c43;
+  background: #f4f7fa;
+  font-family: Arial, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.login-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+}
+
+.login-panel {
+  width: min(100%, 420px);
+  padding: 44px;
+  background: #fff;
+  border: 1px solid #d8e0e8;
+  border-radius: 6px;
+  box-shadow: 0 12px 30px rgba(23, 44, 67, .10);
+  text-align: center;
+}
+
+.brand {
+  color: #123e70;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.environment {
+  margin: 18px 0 7px;
+  color: #617080;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0 0 30px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.iam-smart-button {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 13px 16px;
+  color: #fff;
+  background: #175dcc;
+  border: 1px solid #175dcc;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.login-actions {
+  display: grid;
+  gap: 12px;
+}
+
+.mock-button {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 13px 16px;
+  color: #174a7c;
+  background: #fff;
+  border: 1px solid #7f9ab5;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mock-button:hover,
+.mock-button:focus-visible {
+  background: #eaf1f8;
+  border-color: #174a7c;
+}
+
+.iam-smart-button:hover,
+.iam-smart-button:focus-visible {
+  background: #104caa;
+  border-color: #104caa;
+}
+
+.mock-button:focus-visible {
+  outline: 3px solid #99bbf5;
+  outline-offset: 3px;
+}
+
+.iam-smart-button:focus-visible {
+  outline: 3px solid #99bbf5;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .login-panel { padding: 34px 26px; }
+}

@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: innet-signing
+
+server:
+  port: 8080
+
+corpid:
+  verify-on-startup: true
+  api-base: https://isit-apigw.corpid-np.gov.hk/
+  client-id: 9594e0e6607948d39fa49a0336375ec1
+  # Set CORPID_CLIENT_SECRET in the terminal. Do not put it in source control.
+  client-secret: ${CORPID_CLIENT_SECRET:}
+  auth:
+    # This public URL must be registered with CorpID and must point to this deployed application.
+    qr-path: api/eservice/v1/auth/getQR
+    redirect-uri: ${CORPID_AUTH_REDIRECT_URI:https://innet-uat.icac.org.hk/global/corpid/login}
+    scope: eidapi_auth
+    c-scope: corpidapi_auth
+    language: en-US
+    # iSIT requires this query parameter to be present for getQR, even for authentication.
+    # Keep it empty for normal login. Only anonymous flows supply a real ticket ID.
+    ticket-id: ${CORPID_AUTH_TICKET_ID:}
+  kek:
+    # PKCS#12 private key matching the encipherment certificate registered in CorpID.
+    # Use a PKCS#11/HSM KekPrivateKeyProvider in production where required.
+    key-store: ${CORPID_KEK_KEYSTORE:}
+    key-store-type: PKCS12
+    key-store-password: ${CORPID_KEK_STORE_PASSWORD:}
+    key-alias: ${CORPID_KEK_KEY_ALIAS:}
+    private-key-password: ${CORPID_KEK_PRIVATE_KEY_PASSWORD:}
+    # Confirm the exact padding with ICAC before changing this value.
+    rsa-transformation: RSA/ECB/PKCS1Padding
+  ssl:
+    trust-store: C:/Users/User/Desktop/innet-signing/certs/corpid-truststore.p12
+    trust-store-password: ${CORPID_TRUSTSTORE_PASSWORD:changeit}
